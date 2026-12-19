@@ -31,7 +31,7 @@
   }
   if (toggleBtn) toggleBtn.addEventListener('click', function () { setPaused(!paused, true); });
   // Track the OS preference live: turning reduced motion on mid-visit pauses everything and drops the curtain.
-  // (GSAP's matchMedia context reverts its own tweens; this covers the canvas, flip clock, tilt and the toggle state.)
+  // (GSAP's matchMedia context reverts its own tweens; this covers the canvas, flip clock and the toggle state.)
   var openCurtain = null;
   function onReduceChange(e) {
     reduce = !!e.matches;
@@ -151,14 +151,14 @@
   }
   tick(); var cdTimer = setInterval(tick, 1000);
 
-  // ---- Effects canvas: petals (looping), cursor sparkles and RSVP hearts (transient) ----
+  // ---- Effects canvas: a petal trail behind the mouse and RSVP hearts (both transient) ----
   var fx = (function () {
     var canvas = $('#fx');
     if (!canvas || reduce || !canvas.getContext) return { hearts: function () {} };
     var ctx = canvas.getContext('2d');
     var W = 0, H = 0, dpr = 1, mobile = false, TAU = Math.PI * 2;
-    var petals = [], sparks = [], hearts = [], sprites = [];
-    var running = false, rafId = 0, last = 0, t = 0, lastSpark = 0;
+    var trail = [], hearts = [], sprites = [];
+    var running = false, rafId = 0, last = 0, t = 0, lastPetal = 0;
     function rand(a, b) { return a + Math.random() * (b - a); }
     var COLORS = [
       ['#F6DEE3', '#E7CBD2', 'rgba(89,54,62,.22)'],
@@ -166,67 +166,36 @@
       ['#FCF9F7', '#F0DFE4', 'rgba(89,54,62,.3)'],
       ['#DDB9C1', '#AE8390', 'rgba(47,20,22,.2)']
     ];
-    function makeSprite(c, blur) {
+    function makeSprite(c) {
       var S = 64, cv = doc.createElement('canvas'), k = Math.min(dpr, 2);
       cv.width = cv.height = S * k;
       var g = cv.getContext('2d'); g.scale(k, k); g.translate(S / 2, S / 2);
-      if (blur && 'filter' in g) g.filter = 'blur(' + blur + 'px)';
       var grad = g.createLinearGradient(-10, -24, 10, 24); grad.addColorStop(0, c[0]); grad.addColorStop(1, c[1]);
       g.beginPath(); g.moveTo(0, -24); g.bezierCurveTo(19, -20, 20, 12, 0, 25); g.bezierCurveTo(-20, 12, -19, -20, 0, -24); g.closePath();
       g.fillStyle = grad; g.fill(); g.strokeStyle = c[2]; g.lineWidth = 1; g.stroke();
       g.beginPath(); g.moveTo(0, -15); g.quadraticCurveTo(3, 2, 0, 19); g.lineWidth = .7; g.stroke();
       return cv;
     }
-    function newPetal(anywhere) {
-      var r = Math.random(), depth = r < .38 ? 0 : r < .76 ? 1 : 2;
-      return {
-        x: rand(-40, W + 40), y: anywhere ? rand(-H, H) : rand(-140, -30),
-        s: [rand(9, 14), rand(14, 22), rand(22, 32)][depth], depth: depth,
-        vy: [rand(16, 28), rand(28, 46), rand(46, 68)][depth],
-        amp: rand(14, 40), freq: rand(.25, .6), ph: rand(0, TAU),
-        rot: rand(0, TAU), vr: rand(-.9, .9), ff: rand(.5, 1.4), fp: rand(0, TAU),
-        sp: (Math.random() * COLORS.length | 0) * 2 + (depth === 0 ? 1 : 0),
-        a: [.38, .62, .85][depth]
-      };
-    }
     function resize() {
       W = win.innerWidth; H = win.innerHeight; mobile = W < 720;
       dpr = Math.min(win.devicePixelRatio || 1, 2);
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!sprites.length) COLORS.forEach(function (c) { sprites.push(makeSprite(c, 0), makeSprite(c, 1.6)); });
-      var want = mobile ? 16 : (W > 1400 ? 54 : 42);
-      while (petals.length < want) petals.push(newPetal(true));
-      if (petals.length > want) petals.length = want;
+      if (!sprites.length) COLORS.forEach(function (c) { sprites.push(makeSprite(c)); });
     }
-    function drawPetals(dt) {
-      var wind = Math.sin(t * .18) * 22 + Math.sin(t * .47) * 8;
-      for (var i = 0; i < petals.length; i++) {
-        var p = petals[i];
-        p.y += p.vy * dt;
-        p.x += (Math.sin(t * p.freq + p.ph) * p.amp * .6 + wind * (.4 + p.depth * .3)) * dt;
-        p.rot += p.vr * dt;
-        if (p.y > H + 40) { petals[i] = newPetal(false); continue; }
-        if (p.x < -70) p.x = W + 60; else if (p.x > W + 70) p.x = -60;
-        var sx = Math.max(.18, Math.abs(Math.cos(t * p.ff + p.fp)));
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(sx, 1); ctx.globalAlpha = p.a;
+    function spawnPetal(x, y) {
+      if (trail.length > 60) return;
+      trail.push({ x: x + rand(-8, 8), y: y + rand(-4, 10), vx: rand(-24, 24), vy: rand(14, 46), s: rand(18, 32), life: 0, ttl: rand(1.1, 1.9), rot: rand(0, TAU), vr: rand(-1.8, 1.8), ff: rand(1.2, 2.6), ph: rand(0, TAU), sp: Math.random() * COLORS.length | 0 });
+    }
+    function drawTrail(dt) {
+      for (var i = trail.length - 1; i >= 0; i--) {
+        var p = trail[i]; p.life += dt;
+        if (p.life >= p.ttl) { trail.splice(i, 1); continue; }
+        var f = p.life / p.ttl;
+        p.vy += 26 * dt; p.x += (p.vx + Math.sin(t * 2 + p.ph) * 18) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(Math.max(.25, Math.abs(Math.cos(t * p.ff + p.ph))), 1);
+        ctx.globalAlpha = .9 * Math.min(1, p.life / .12) * (f < .5 ? 1 : (1 - f) / .5);
         ctx.drawImage(sprites[p.sp], -p.s / 2, -p.s / 2, p.s, p.s); ctx.restore();
-      }
-    }
-    function spawnSpark(x, y) {
-      if (sparks.length > 90) return;
-      sparks.push({ x: x + rand(-7, 7), y: y + rand(-7, 7), vx: rand(-20, 20), vy: rand(-46, -10), s: rand(3, 7.5), life: 0, ttl: rand(.5, .95), rot: rand(0, TAU), vr: rand(-2, 2), gold: Math.random() < .7 });
-    }
-    function drawSparks(dt) {
-      for (var i = sparks.length - 1; i >= 0; i--) {
-        var k = sparks[i]; k.life += dt;
-        if (k.life >= k.ttl) { sparks.splice(i, 1); continue; }
-        var f = 1 - k.life / k.ttl, s = k.s * (.35 + f * .65);
-        k.x += k.vx * dt; k.y += k.vy * dt; k.rot += k.vr * dt;
-        ctx.save(); ctx.translate(k.x, k.y); ctx.rotate(k.rot); ctx.globalAlpha = f;
-        ctx.fillStyle = k.gold ? '#C9A961' : '#C9A0AA';
-        ctx.beginPath(); ctx.moveTo(0, -s); ctx.quadraticCurveTo(0, 0, s, 0); ctx.quadraticCurveTo(0, 0, 0, s); ctx.quadraticCurveTo(0, 0, -s, 0); ctx.quadraticCurveTo(0, 0, 0, -s);
-        ctx.fill(); ctx.restore();
       }
     }
     function burstHearts(x, y) {
@@ -253,9 +222,8 @@
       if (!running) return;
       var dt = Math.min(.05, (ts - last) / 1000) || 0; last = ts; t += dt;
       ctx.clearRect(0, 0, W, H);
-      if (!paused) drawPetals(dt);
-      drawSparks(dt); drawHearts(dt);
-      if (paused && !sparks.length && !hearts.length) { running = false; ctx.clearRect(0, 0, W, H); return; }
+      drawTrail(dt); drawHearts(dt);
+      if (!trail.length && !hearts.length) { running = false; ctx.clearRect(0, 0, W, H); return; }
       rafId = requestAnimationFrame(frame);
     }
     function start() { if (running || doc.hidden) return; running = true; last = performance.now(); rafId = requestAnimationFrame(frame); }
@@ -267,37 +235,12 @@
     if (finePointer) {
       win.addEventListener('pointermove', function (e) {
         if (paused || mobile || e.pointerType === 'touch') return;
-        var now = performance.now(); if (now - lastSpark < 26) return; lastSpark = now;
-        spawnSpark(e.clientX, e.clientY); if (Math.random() < .35) spawnSpark(e.clientX, e.clientY);
+        var now = performance.now(); if (now - lastPetal < 36) return; lastPetal = now;
+        spawnPetal(e.clientX, e.clientY);
         start();
       }, { passive: true });
     }
-    motionHandlers.push(function (p) { if (!p) start(); });
-    start();
     return { hearts: burstHearts };
-  })();
-
-  // ---- 3D tilt on the framed photo (desktop pointers only) ----
-  (function () {
-    var frame = $('#frame'), tilt = $('#frameTilt'), glare = $('.frame__glare');
-    if (!frame || !tilt || !finePointer) return;
-    var rect = null, raf = 0, px = 0, py = 0, on = false, apply;
-    if (hasGsap) {
-      // quickTo needs GSAP's canonical property names (rotationX/rotationY); the rotateX alias only works in ordinary tweens
-      var ry = gsap.quickTo(tilt, 'rotationY', { duration: .7, ease: 'power3' }), rx = gsap.quickTo(tilt, 'rotationX', { duration: .7, ease: 'power3' });
-      var gx = glare ? gsap.quickTo(glare, 'xPercent', { duration: .7, ease: 'power3' }) : null, gy = glare ? gsap.quickTo(glare, 'yPercent', { duration: .7, ease: 'power3' }) : null;
-      gsap.set(tilt, { transformPerspective: 1200 });
-      apply = function () { ry(px * 9); rx(-py * 9); if (gx) { gx(px * 28); gy(py * 28); } };
-    } else {
-      apply = function () { tilt.style.transform = 'perspective(1200px) rotateY(' + (px * 9).toFixed(2) + 'deg) rotateX(' + (-py * 9).toFixed(2) + 'deg)'; };
-    }
-    frame.addEventListener('pointerenter', function () { rect = frame.getBoundingClientRect(); on = true; }, { passive: true });
-    frame.addEventListener('pointermove', function (e) {
-      if (!on || paused || !rect) return;
-      px = ((e.clientX - rect.left) / rect.width - .5) * 2; py = ((e.clientY - rect.top) / rect.height - .5) * 2;
-      if (!raf) raf = requestAnimationFrame(function () { raf = 0; apply(); });
-    }, { passive: true });
-    frame.addEventListener('pointerleave', function () { on = false; px = 0; py = 0; apply(); }, { passive: true });
   })();
 
   // ---- GSAP motion: hero reveal, scroll reveals, parallax (all inside a reduced-motion aware context) ----
@@ -365,14 +308,12 @@
         gsap.from($('i', o), { scale: 0, rotate: 90, opacity: 0, duration: .9, ease: 'back.out(2)', scrollTrigger: st });
       });
 
-      // Photo band: frame swings in, monogram line-draws, image and toile parallax
+      // Photo band: frame swings in, image and toile parallax
       var band = $('.photo-band'), frameEl = $('.frame');
       if (band && frameEl) {
         gsap.from(frameEl, { scale: .88, y: 70, rotateX: 12, opacity: 0, transformPerspective: 1200, duration: 1.5, ease: 'power3.out', scrollTrigger: { trigger: frameEl, start: 'top 88%', once: true } });
-        var mono = $$('.frame .mono [pathLength]');
-        if (mono.length) gsap.fromTo(mono, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, stagger: .07, ease: 'power2.inOut', scrollTrigger: { trigger: frameEl, start: 'top 80%', once: true } });
         var thru = { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true };
-        parallax.push(gsap.fromTo($$('.frame__img, .frame__placeholder'), { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: thru }).scrollTrigger);
+        parallax.push(gsap.fromTo($$('.frame__img'), { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: thru }).scrollTrigger);
         parallax.push(gsap.fromTo('.photo-band__toile', { y: -70 }, { y: 70, ease: 'none', scrollTrigger: thru }).scrollTrigger);
       }
 

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261005b">
+<link rel="stylesheet" href="styles.css?v=20261219">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Event","name":"Nick & Laura's Wedding","startDate":"2027-08-08T17:00:00-04:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Paradise Banquet & Convention Centre","address":{"@type":"PostalAddress","streetAddress":"7601 Jane Street","addressLocality":"Concord","addressRegion":"ON","postalCode":"L4K 1X2","addressCountry":"CA"}},"url":"https://thecarpicos.com/"}
 </script>
@@ -50,7 +50,7 @@
   </div>
 </div>
 
-<!-- Ambient gradient drift (behind everything) and the effects canvas (petals, sparkles, hearts; above content, below nav) -->
+<!-- Ambient gradient drift (behind everything) and the effects canvas (cursor petals, hearts; above content, below nav) -->
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas class="fx" id="fx" aria-hidden="true"></canvas>
 <div class="ribbon" aria-hidden="true"><span class="ribbon__band"><i class="shimmer shimmer--light">Draft</i></span></div>
@@ -67,6 +67,7 @@
     <li><a href="#day">The Day</a></li>
     <li class="rsvp-only"><a class="nav__cta" href="#rsvp">RSVP</a></li>
     <li><a href="#faq">Q&amp;A</a></li>
+    <li><a href="#info">Extra Info</a></li>
   </ul>
 </nav>
 
@@ -75,10 +76,9 @@
   <div class="hero__toile hero__toile--b" aria-hidden="true"></div>
   <div class="hero__toile hero__toile--c" aria-hidden="true"></div>
   <div class="hero__inner" id="heroInner">
-    <p class="eyebrow" data-hero>Together with their families</p>
     <h1 class="hero__names" id="heroNames"><span class="word">Nick</span> <span class="amp">&amp;</span> <span class="word">Laura</span></h1>
     <p class="hero__sub" data-hero>are getting married</p>
-    <div class="hero__rule" aria-hidden="true" data-hero><span></span><i class="shimmer">8 . 8 . 2027</i><span></span></div>
+    <div class="hero__rule" aria-hidden="true" data-hero><span></span></div>
     <p class="hero__date" data-hero>Sunday, August 8, 2027</p>
     <p class="hero__venue" data-hero>Paradise Banquet &amp; Convention Centre <br class="br-sm">Concord, Ontario</p>
     <div class="countdown" id="countdown">
@@ -95,80 +95,56 @@
   <a class="hero__scroll" href="#day" aria-label="Scroll to the details"><span></span></a>
 </header>
 
-<!-- Framed photo band. couple.jpg is supplied later; the placeholder shows until it exists. -->
-<section class="photo-band" id="photo" aria-labelledby="photoCap">
+<!-- Framed photo band: photo only, no text and no hover effect. -->
+<section class="photo-band" id="photo" aria-label="Photo of Nick and Laura">
   <div class="photo-band__toile" aria-hidden="true"></div>
   <div class="container photo-band__inner">
     <figure class="frame" id="frame">
       <div class="frame__tilt" id="frameTilt">
         <div class="frame__mat">
           <div class="frame__inner">
-            <div class="frame__placeholder" aria-hidden="true">
-              <svg class="mono mono--sm" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <circle class="mono__ring" cx="100" cy="100" r="92" pathLength="1"/>
-                <circle class="mono__ring mono__ring--in" cx="100" cy="100" r="84" stroke-width=".7" pathLength="1"/>
-                <path class="mono__letter" d="M50 130 V70 L82 130 V70" stroke-width="2.2" pathLength="1"/>
-                <path class="mono__letter" d="M118 70 V130 H150" stroke-width="2.2" pathLength="1"/>
-                <path class="mono__serif" d="M44 70 H56 M76 70 H88 M44 130 H56 M112 70 H124 M150 124 V130" stroke-width="1.6" pathLength="1"/>
-                <path class="mono__leaf" d="M62 156 C 74 148, 88 146, 100 150" pathLength="1"/>
-                <path class="mono__leaf" d="M138 156 C 126 148, 112 146, 100 150" pathLength="1"/>
-                <path class="mono__leaf" d="M72 152 c 1 -8 8 -12 15 -9 c -3 6 -9 9 -15 9 z" pathLength="1"/>
-                <path class="mono__leaf" d="M86 149 c 2 -7 9 -10 15 -7 c -4 5 -10 8 -15 7 z" pathLength="1"/>
-                <path class="mono__leaf" d="M128 152 c -1 -8 -8 -12 -15 -9 c 3 6 9 9 15 9 z" pathLength="1"/>
-                <path class="mono__leaf" d="M114 149 c -2 -7 -9 -10 -15 -7 c 4 5 10 8 15 7 z" pathLength="1"/>
-                <text class="mono__amp" x="100" y="116" text-anchor="middle" fill="currentColor" stroke="none" font-family="'Cormorant Garamond', Garamond, Georgia, serif" font-style="italic" font-size="44">&amp;</text>
-                <text class="mono__year" x="100" y="52" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cinzel, Georgia, serif" font-size="9" letter-spacing="3">MMXXVII</text>
-              </svg>
-              <span class="frame__soon">Photo coming soon</span>
-            </div>
             <img class="frame__img" id="coupleImg" src="couple.jpg" alt="Nick and Laura" decoding="async" onload="this.closest('.frame').classList.add('is-loaded')" onerror="this.closest('.frame').classList.add('is-missing')">
           </div>
-          <div class="frame__glare" aria-hidden="true"></div>
         </div>
       </div>
-      <figcaption id="photoCap">Nick <span class="amp">&amp;</span> Laura <i>8 . 8 . 2027</i></figcaption>
     </figure>
   </div>
 </section>
 
 <main>
 
-<section class="section section--blush" id="day">
+<section class="section section--ivory" id="day">
   <div class="container">
-    <div class="section__head" data-reveal data-reveal-group>
-      <p class="eyebrow">The Day</p>
-      <h2>Sunday, August 8, 2027</h2>
-      <div class="ornament" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
-      <p class="lead">We are celebrating at Paradise Banquet &amp; Convention Centre in Concord, just north of Toronto, from 5:00 PM until 1:00 AM. The ceremony is outdoors and the reception moves inside.</p>
-    </div>
-    <div class="cards cards--3" data-reveal data-reveal-group>
-      <article class="card">
-        <div class="card__icon" aria-hidden="true">&#10047;</div>
+    <div class="tiles" data-reveal data-reveal-group>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="2"/><path d="M12 6a2.5 2.5 0 1 0-2.6-2.4M12 6a2.5 2.5 0 1 1 2.6-2.4M9.4 3.6a2.6 2.6 0 0 1 5.2 0M10 8a2.5 2.5 0 1 0-.9 3.4M14 8a2.5 2.5 0 1 1 .9 3.4M9.1 11.4a3 3 0 0 0 5.8 0M12 13.4V22M12 22c-4.200 0-7-1.700-7-5 4.200 0 7 1.700 7 5M12 22c4.200 0 7-1.700 7-5-4.200 0-7 1.700-7 5"/></svg>
         <h3>Ceremony</h3>
-        <p class="card__meta">Outdoors</p>
-        <p>We will say our vows outside in the gardens. There are grassy and dirt areas, so block heels or sandals are a better bet than stilettos.</p>
-      </article>
-      <article class="card">
-        <div class="card__icon" aria-hidden="true">&#9835;</div>
-        <h3>Reception</h3>
-        <p class="card__meta">Indoors</p>
-        <p>Dinner, toasts, and dancing follow inside the banquet centre. Free parking is available at the front and back of the venue.</p>
-      </article>
-      <article class="card">
-        <div class="card__icon" aria-hidden="true">&#10022;</div>
-        <h3>Dress Code</h3>
-        <p class="card__meta">Formal attire</p>
-        <p>Think suits, gowns, and cocktail dresses. Summer evenings in Vaughan are warm, so light layers are a good idea for the outdoor ceremony.</p>
-      </article>
-    </div>
-    <div class="venue" data-reveal>
-      <div class="venue__text">
-        <h3>Paradise Banquet &amp; Convention Centre</h3>
-        <p>7601 Jane Street<br>Concord, Ontario L4K 1X2</p>
-        <p class="muted">Sunday, August 8, 2027, 5:00 PM to 1:00 AM. A full timeline for the day will be posted here closer to the wedding.</p>
+        <p>Outdoors</p>
       </div>
-      <div class="venue__actions">
-        <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Paradise+Banquet+%26+Convention+Centre%2C+7601+Jane+St%2C+Concord%2C+ON" target="_blank" rel="noopener">Get directions</a>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="18" r="4"/><path d="M12 18V2l7 4"/></svg>
+        <h3>Reception</h3>
+        <p>Indoors</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5l1.700 5.300L18 12l-5.300 1.700L11 19l-1.700-5.300L4 12l5.300-1.700zM19 2v5M16.500 4.500h5M19.500 18v3M18 19.500h3"/></svg>
+        <h3>Attire</h3>
+        <p>Formal</p>
+      </div>
+    </div>
+    <div class="day" data-reveal data-reveal-group>
+      <p class="eyebrow">We can't wait to celebrate with you</p>
+      <h2>The Wedding Day</h2>
+      <p class="day__date">Sunday &middot; August 8 &middot; 2027</p>
+    </div>
+    <hr class="day__line">
+    <div class="day" data-reveal data-reveal-group>
+      <h3>Paradise Banquet</h3>
+      <p>7601 Jane Street</p>
+      <p>Concord, Ontario L4K 1X2</p>
+      <p class="day__time">5:00 PM &ndash; 1:00 AM</p>
+      <div class="day__actions">
+        <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Paradise+Banquet+%26+Convention+Centre%2C+7601+Jane+St%2C+Concord%2C+ON" target="_blank" rel="noopener">Get directions <svg class="ico-out" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
         <a class="btn btn--ghost" href="#faq">Questions</a>
       </div>
     </div>
@@ -181,7 +157,7 @@
       <p class="eyebrow">RSVP</p>
       <h2>Will you join us?</h2>
       <div class="ornament" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
-      <p class="lead">Kindly reply by July 15, 2027. One reply per household is perfect, just list everyone attending from your invitation.</p>
+      <p class="lead">Kindly reply by July 5, 2027. One reply per household is perfect, just list everyone attending from your invitation.</p>
     </div>
 
     <form class="rsvp" id="rsvpForm" novalidate data-reveal data-reveal-group>
@@ -265,7 +241,7 @@
     <div class="faq" data-reveal data-reveal-group>
       <details open>
         <summary>What is the RSVP deadline?</summary>
-        <p>Please RSVP by <strong>July 15, 2027</strong> so that we can get an accurate headcount. <span class="rsvp-only">You can reply right here on the site.</span><span class="rsvp-closed-only">The RSVP will open here on the site at a later date.</span></p>
+        <p>Please RSVP by <strong>July 5, 2027</strong> so that we can get an accurate headcount. <span class="rsvp-only">You can reply right here on the site.</span><span class="rsvp-closed-only">The RSVP will open here on the site at a later date.</span></p>
       </details>
       <details>
         <summary>Can I bring a plus one?</summary>
@@ -293,8 +269,30 @@
       </details>
       <details>
         <summary>Who should I contact if I have questions?</summary>
-        <p>Call or text us at <a href="tel:+14168269078">416-826-9078</a><span class="rsvp-only">, or send us a note in the message box when you RSVP</span> and we will get back to you.</p>
+        <p>Call or text <a href="tel:+14168269078">416-826-9078</a> and the couple will get back to you.</p>
       </details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ivory" id="info">
+  <div class="container">
+    <div class="section__head" data-reveal data-reveal-group>
+      <p class="eyebrow">Good to know</p>
+      <h2>Extra information</h2>
+      <div class="ornament" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
+    </div>
+    <div class="info" data-reveal data-reveal-group>
+      <article class="info__card">
+        <h3>Hotel room block</h3>
+        <p>For our out of town guests, we have rooms blocked at the Residence Inn. To book a room using our group rate, visit the link below.</p>
+        <a class="btn btn--primary" href="https://app.marriott.com/resview2?id=1796756755605&amp;key=GRP&amp;app=resvlink" target="_blank" rel="noopener">Book a room</a>
+      </article>
+      <article class="info__card">
+        <h3>Gift registry</h3>
+        <p>Having you celebrate with us means the world. We're lucky to already have the essentials, so if you'd like to give a gift, a cash contribution to our future would mean so much. A small registry is also linked below.</p>
+        <a class="btn btn--primary" href="https://www.myregistry.com/giftlist/thecarpicos" target="_blank" rel="noopener">View registry</a>
+      </article>
     </div>
   </div>
 </section>
@@ -328,6 +326,6 @@
 <!-- GSAP 3.15.0 (Standard License, free for commercial use since 3.13). If cdnjs is unreachable the page still renders fully; app.js only layers motion on when window.gsap exists. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous" defer></script>
-<script src="app.js?v=20261005b" defer></script>
+<script src="app.js?v=20261219" defer></script>
 </body>
 </html>
