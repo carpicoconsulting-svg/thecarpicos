@@ -249,15 +249,9 @@
     gsap.matchMedia().add({ reduce: '(prefers-reduced-motion: reduce)', ok: '(prefers-reduced-motion: no-preference)' }, function (ctx) {
       if (ctx.conditions.reduce) return;
 
-      // Hero: split the names, then unfold letter by letter once the curtain lifts
-      $$('.hero__names .word').forEach(function (w) {
-        var text = w.textContent; w.textContent = '';
-        for (var i = 0; i < text.length; i++) { var s = doc.createElement('span'); s.className = 'ch'; s.textContent = text.charAt(i); w.appendChild(s); }
-      });
-      var h1 = $('#heroNames'); if (h1) h1.setAttribute('aria-label', 'Nick & Laura');
+      // Hero: the script names write on from left to right once the curtain lifts
       var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
-      tl.from('.hero__names .ch', { yPercent: 110, rotateX: -80, opacity: 0, transformPerspective: 600, duration: 1.15, stagger: { each: .055 }, ease: 'expo.out' }, .15)
-        .from('.hero__names .amp', { scale: 0, rotate: -40, opacity: 0, duration: 1, ease: 'back.out(2.2)' }, .6)
+      tl.fromTo('.hero__names img', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.9, ease: 'power2.inOut' }, .1)
         .from('[data-hero]', { y: 24, opacity: 0, duration: .95, stagger: .1 }, .65)
         .from('.hero__rule span', { scaleX: 0, duration: 1, ease: 'power2.inOut' }, .95)
         .from('.cd-unit', { y: 20, rotateX: -35, opacity: 0, transformPerspective: 600, duration: .85, stagger: .08 }, 1.2)
