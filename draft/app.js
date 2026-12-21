@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   // ---- Wedding config (keep in sync with the date shown in index.html) ----
-  var WEDDING_AT = new Date('2027-08-08T17:00:00-04:00'); // Sunday, August 8, 2027, 5:00 PM Toronto time
+  var WEDDING_AT = new Date('2027-08-08T16:30:00-04:00'); // Sunday, August 8, 2027, 4:30 PM Toronto time
 
   var doc = document, root = doc.documentElement, win = window;
   var $ = function (s, r) { return (r || doc).querySelector(s); };
@@ -299,7 +299,6 @@
       $$('.ornament').forEach(function (o) {
         var st = { trigger: o, start: 'top 90%', once: true };
         gsap.from($$('span', o), { scaleX: 0, duration: 1.2, ease: 'power3.inOut', scrollTrigger: st });
-        gsap.from($('i', o), { scale: 0, rotate: 90, opacity: 0, duration: .9, ease: 'back.out(2)', scrollTrigger: st });
       });
 
       // Photo band: frame swings in, image and toile parallax
