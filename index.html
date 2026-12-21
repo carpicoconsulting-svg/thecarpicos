@@ -21,9 +21,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Ballet&family=Playfair+Display:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
 <link rel="preload" href="monogram.svg?v=1" as="image">
 <link rel="preload" href="names.svg?v=1" as="image">
-<link rel="stylesheet" href="styles.css?v=20261219b">
+<link rel="stylesheet" href="styles.css?v=20261221">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Event","name":"Nick & Laura's Wedding","startDate":"2027-08-08T17:00:00-04:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Paradise Banquet & Convention Centre","address":{"@type":"PostalAddress","streetAddress":"7601 Jane Street","addressLocality":"Concord","addressRegion":"ON","postalCode":"L4K 1X2","addressCountry":"CA"}},"url":"https://thecarpicos.com/"}
+{"@context":"https://schema.org","@type":"Event","name":"Nick & Laura's Wedding","startDate":"2027-08-08T16:30:00-04:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Paradise Banquet & Convention Centre","address":{"@type":"PostalAddress","streetAddress":"7601 Jane Street","addressLocality":"Concord","addressRegion":"ON","postalCode":"L4K 1X2","addressCountry":"CA"}},"url":"https://thecarpicos.com/"}
 </script>
 </head>
 <body>
@@ -63,9 +63,6 @@
 </nav>
 
 <header class="hero" id="welcome">
-  <div class="hero__toile hero__toile--a" aria-hidden="true"></div>
-  <div class="hero__toile hero__toile--b" aria-hidden="true"></div>
-  <div class="hero__toile hero__toile--c" aria-hidden="true"></div>
   <div class="hero__inner" id="heroInner">
     <h1 class="hero__names" id="heroNames"><img src="names.svg?v=1" width="5040" height="3248" alt="Nicholas Carpico &amp; Laura Hinsperger"></h1>
     <p class="hero__sub" data-hero>are getting married</p>
@@ -78,9 +75,8 @@
       <div class="cd-unit"><b class="flip" data-cd="minutes">00</b><span>minutes</span></div>
       <div class="cd-unit"><b class="flip" data-cd="seconds">00</b><span>seconds</span></div>
     </div>
-    <div class="hero__actions" data-hero>
-      <a class="btn btn--primary rsvp-only" href="#rsvp">RSVP</a>
-      <a class="btn btn--ghost" href="#day">The Day</a>
+    <div class="hero__actions rsvp-only" data-hero>
+      <a class="btn btn--primary" href="#rsvp">RSVP</a>
     </div>
   </div>
   <a class="hero__scroll" href="#day" aria-label="Scroll to the details"><span></span></a>
@@ -133,10 +129,9 @@
       <h3>Paradise Banquet</h3>
       <p>7601 Jane Street</p>
       <p>Concord, Ontario L4K 1X2</p>
-      <p class="day__time">5:00 PM &ndash; 1:00 AM</p>
+      <p class="day__time">4:30 PM &ndash; 1:00 AM</p>
       <div class="day__actions">
         <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Paradise+Banquet+%26+Convention+Centre%2C+7601+Jane+St%2C+Concord%2C+ON" target="_blank" rel="noopener">Get directions <svg class="ico-out" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
-        <a class="btn btn--ghost" href="#faq">Questions</a>
       </div>
     </div>
   </div>
@@ -147,7 +142,7 @@
     <div class="section__head center" data-reveal data-reveal-group>
       <p class="eyebrow">RSVP</p>
       <h2>Will you join us?</h2>
-      <div class="ornament" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
+      <div class="ornament" aria-hidden="true"><span></span></div>
       <p class="lead">Kindly reply by the date on your invitation. One reply per household is perfect, just list everyone attending from your invitation.</p>
     </div>
 
@@ -226,7 +221,7 @@
     <div class="section__head" data-reveal data-reveal-group>
       <p class="eyebrow">Q&amp;A</p>
       <h2>Questions and Answers</h2>
-      <div class="ornament" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
+      <div class="ornament" aria-hidden="true"><span></span></div>
       <p class="lead">For our friends and family who have questions, please review the answers below.</p>
     </div>
     <div class="faq" data-reveal data-reveal-group>
@@ -240,7 +235,7 @@
       </details>
       <details>
         <summary>Are children invited?</summary>
-        <p>While we love your little ones, we have decided to keep our wedding a primarily adults only event.</p>
+        <p>While we love your little ones, we have decided to keep our wedding an adults only event.</p>
       </details>
       <details>
         <summary>Where can I park?</summary>
@@ -271,12 +266,12 @@
     <div class="section__head" data-reveal data-reveal-group>
       <p class="eyebrow">Good to know</p>
       <h2>Extra Information</h2>
-      <div class="ornament" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
+      <div class="ornament" aria-hidden="true"><span></span></div>
     </div>
     <div class="info" data-reveal data-reveal-group>
       <article class="info__card">
         <h3>Hotel room block</h3>
-        <p>For our out of town guests, we have rooms blocked at the Residence Inn. To book a room using our group rate, visit the link below.</p>
+        <p>For our out of town guests, we have rooms blocked at the Residence Inn. To book a room using our group rate, visit the link below before July 3rd, 2027.</p>
         <a class="btn btn--primary" href="https://app.marriott.com/resview2?id=1796756755605&amp;key=GRP&amp;app=resvlink" target="_blank" rel="noopener">Book a room</a>
       </article>
       <article class="info__card">
@@ -317,6 +312,6 @@
 <!-- GSAP 3.15.0 (Standard License, free for commercial use since 3.13). If cdnjs is unreachable the page still renders fully; app.js only layers motion on when window.gsap exists. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous" defer></script>
-<script src="app.js?v=20261219b" defer></script>
+<script src="app.js?v=20261221" defer></script>
 </body>
 </html>
